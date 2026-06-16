@@ -1,0 +1,53 @@
+services:
+  generator:
+    build: .
+    image: fhir-contract-generator
+    container_name: fhir-contract-generator
+    volumes:
+      - ./data:/app/data
+      - ./sample_data:/app/sample_data:ro
+      - ./output:/app/output
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - FHIR_VERSION=R4
+      - LOG_LEVEL=info
+    entrypoint: ["/app/fhir-contract-generator"]
+    command: ["--input", "/app/sample_data/lis_fields.yaml", "--output", "/app/output"]
+    restart: on-failure
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fhir-contract-generator
+    container_name: fhir-api
+    volumes:
+      - ./data:/app/data
+      - ./sample_data:/app/sample_data:ro
+      - ./output:/app/output
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - FHIR_VERSION=R4
+      - LOG_LEVEL=info
+      - API_KEYS=${API_KEYS:-key1,key2}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - generator
+    entrypoint: ["python", "-m", "uvicorn"]
+    command: ["api.main:app", "--host", "0.0.0.0", "--port", "8080"]
+    restart: on-failure
+
+  web:
+    build:
+      context: ./web
+    container_name: fhir-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: on-failure
+
+volumes:
+  data:
+  output:

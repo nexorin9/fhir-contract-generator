@@ -1,0 +1,54 @@
+# PACS 接口字段脱敏样例数据（10 条）
+# 用于 FHIR R4 映射引擎基准测试
+# 字段名使用占位符，禁止拟真批号/效期/住院号
+
+fields:
+  - name: "_FIELD_PACS_001_"
+    type: string
+    description: "检查申请单编号"
+    mapping: "DiagnosticReport.identifier"
+
+  - name: "_FIELD_PACS_002_"
+    type: string
+    description: "患者标识号"
+    mapping: "Patient.identifier"
+
+  - name: "_FIELD_PACS_003_"
+    type: string
+    description: "检查项目代码（DICOM SOP Class）"
+    mapping: "Observation.code.coding[SOP].code"
+
+  - name: "_FIELD_PACS_004_"
+    type: string
+    description: "检查项目名称"
+    mapping: "Observation.code.coding[SOP].display"
+
+  - name: "_FIELD_PACS_005_"
+    type: string
+    description: "检查部位"
+    mapping: "Observation.bodySite.coding[SNOMED].display"
+
+  - name: "_FIELD_PACS_006_"
+    type: datetime
+    description: "检查开始时间"
+    mapping: "Observation.effectiveDateTime"
+
+  - name: "_FIELD_PACS_007_"
+    type: datetime
+    description: "检查结束时间"
+    mapping: "Observation.effectiveDateTimeEnd"
+
+  - name: "_FIELD_PACS_008_"
+    type: string
+    description: "检查状态（预约/进行中/已完成）"
+    mapping: "Observation.status"
+
+  - name: "_FIELD_PACS_009_"
+    type: string
+    description: "影像检查报告医生"
+    mapping: "DiagnosticReport.performer[Practitioner].name"
+
+  - name: "_FIELD_PACS_010_"
+    type: string
+    description: "DICOM 实例 UID"
+    mapping: "Observation.derivedFrom[Reference].identifier"

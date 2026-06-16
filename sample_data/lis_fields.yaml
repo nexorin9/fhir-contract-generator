@@ -1,0 +1,108 @@
+# LIS 接口字段脱敏样例数据（20 条）
+# 用于 FHIR R4 映射引擎基准测试
+# 字段名使用占位符，禁止拟真批号/效期/住院号
+
+fields:
+  # ===== 检验申请 =====
+  - name: "_FIELD_001_"
+    type: string
+    description: "检验申请单编号"
+    mapping: "DiagnosticReport.identifier"
+
+  - name: "_FIELD_002_"
+    type: string
+    description: "患者标识号"
+    mapping: "Patient.identifier"
+
+  - name: "_FIELD_003_"
+    type: string
+    description: "患者姓名"
+    mapping: "Patient.name"
+
+  - name: "_FIELD_004_"
+    type: date
+    description: "申请日期"
+    mapping: "DiagnosticReport.effectiveDateTime"
+
+  - name: "_FIELD_005_"
+    type: string
+    description: "申请科室"
+    mapping: "DiagnosticReport.performer[Organization].name"
+
+  - name: "_FIELD_006_"
+    type: string
+    description: "申请医生"
+    mapping: "DiagnosticReport.performer[Practitioner].name"
+
+  # ===== 检验结果 =====
+  - name: "_FIELD_007_"
+    type: string
+    description: "检验项目代码"
+    mapping: "Observation.code.coding[LOINC].code"
+
+  - name: "_FIELD_008_"
+    type: string
+    description: "检验项目名称"
+    mapping: "Observation.code.coding[LOINC].display"
+
+  - name: "_FIELD_009_"
+    type: quantity
+    description: "检验结果数值"
+    mapping: "Observation.valueQuantity.value"
+
+  - name: "_FIELD_010_"
+    type: string
+    description: "单位"
+    mapping: "Observation.valueQuantity.unit"
+
+  - name: "_FIELD_011_"
+    type: string
+    description: "参考范围下限"
+    mapping: "Observation.referenceRange.low.value"
+
+  - name: "_FIELD_012_"
+    type: string
+    description: "参考范围上限"
+    mapping: "Observation.referenceRange.high.value"
+
+  - name: "_FIELD_013_"
+    type: string
+    description: "结果状态（正常/异常/危急）"
+    mapping: "Observation.status"
+
+  - name: "_FIELD_014_"
+    type: string
+    description: "危急值标志"
+    mapping: "Observation.valueQuantity.meta.critical"
+
+  # ===== 标本信息 =====
+  - name: "_FIELD_015_"
+    type: string
+    description: "标本类型"
+    mapping: "Specimen.type.coding[SNOMED].display"
+
+  - name: "_FIELD_016_"
+    type: datetime
+    description: "采集时间"
+    mapping: "Specimen.collectedDateTime"
+
+  - name: "_FIELD_017_"
+    type: string
+    description: "标本接收时间"
+    mapping: "Specimen.receivedTime"
+
+  # ===== 实验室信息 =====
+  - name: "_FIELD_018_"
+    type: string
+    description: "实验室名称"
+    mapping: "DiagnosticReport.performer[Organization].name"
+
+  - name: "_FIELD_019_"
+    type: string
+    description: "检测设备标识"
+    mapping: "Observation.device.identifier"
+
+  - name: "_FIELD_020_"
+    type: datetime
+    description: "报告发布时间"
+    mapping: "DiagnosticReport.issued"

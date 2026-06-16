@@ -1,0 +1,61 @@
+# Environment
+.env
+.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.npm
+.yarn
+
+# Go
+target/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Rust
+target/
+Cargo.lock
+
+# Build artifacts
+dist/
+build/
+coverage/
+.nuxt/
+.next/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Logs & temps
+logs/
+tmp/
+temp/
+*.log
+*.tmp
+*.temp
+*.db
+
+# Score / round metadata (not project source)
+score.json
+
+# OS
+.DS_Store
+Thumbs.db

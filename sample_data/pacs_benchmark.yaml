@@ -1,0 +1,80 @@
+- field:
+    name: study_uid
+    type: string
+    description: DICOM Study Instance UID
+    mapping: ImagingStudy.uid
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: series_uid
+    type: string
+    description: DICOM Series Instance UID
+    mapping: ImagingStudy.series.uid
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: sop_instance_uid
+    type: string
+    description: DICOM SOP Instance UID
+    mapping: ImagingStudy.series.instance.uid
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: modality
+    type: string
+    description: DICOM modality (CT/MR/US/etc)
+    mapping: ImagingStudy.series.modality.coding[0].code
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: body_part
+    type: string
+    description: Body part examined
+    mapping: ImagingStudy.series.bodySite.coding[0].code
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: study_date
+    type: datetime
+    description: Study date and time
+    mapping: ImagingStudy.started
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: radiologist_name
+    type: string
+    description: Reporting radiologist name
+    mapping: ImagingStudy.interpreter[0].display
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: study_description
+    type: string
+    description: Study description
+    mapping: ImagingStudy.description
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: institution_name
+    type: string
+    description: Institution/hospital name
+    mapping: ImagingStudy.performer[0].actor.display
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: patient_id
+    type: string
+    description: Patient identifier
+    mapping: ImagingStudy.subject.reference
+  system: PACS
+  category: normal
+  expected_mapped: true

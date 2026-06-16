@@ -1,0 +1,12 @@
+FHIR_VERSION: R4
+
+mapper:
+  confidence_threshold: 0.7
+  chain_depth: 3
+  timeout_seconds: 30
+
+llm:
+  api_key: ""
+  model: gpt-4o
+  max_tokens: 2048
+  timeout_seconds: 30

@@ -1,0 +1,242 @@
+- field:
+    name: test_code
+    type: string
+    description: LIS test code identifier
+    mapping: Observation.code
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: test_name
+    type: string
+    description: LIS test name
+    mapping: Observation.code.text
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: result_value
+    type: string
+    description: LIS result value string
+    mapping: Observation.value.string
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: result_quantity
+    type: number
+    description: LIS numeric result
+    mapping: Observation.value.quantity.value
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: result_unit
+    type: string
+    description: Unit of measurement
+    mapping: Observation.value.quantity.unit
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: reference_range_low
+    type: number
+    description: Reference range lower bound
+    mapping: Observation.referenceRange.low
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: reference_range_high
+    type: number
+    description: Reference range upper bound
+    mapping: Observation.referenceRange.high
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: specimen_type
+    type: string
+    description: Specimen type (blood/urine/etc)
+    mapping: Specimen.type
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: collection_time
+    type: datetime
+    description: Specimen collection timestamp
+    mapping: Specimen.collection.collected.dateTime
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: abnormal_flag
+    type: string
+    description: Abnormal result flag
+    mapping: Observation.interpretation[0].coding[0].code
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: lab_section
+    type: string
+    description: Laboratory section/department
+    mapping: Observation.category[0].coding[0].code
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: instrument_id
+    type: string
+    description: Analyzer instrument identifier
+    mapping: Observation.device.reference
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: patient_id
+    type: string
+    description: Patient identifier
+    mapping: Observation.subject.reference
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: report_status
+    type: string
+    description: Lab report status
+    mapping: Observation.status
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: performing_lab
+    type: string
+    description: Performing laboratory name
+    mapping: Observation.performer[0].display
+  system: LIS
+  category: normal
+  expected_mapped: true
+- field:
+    name: result_with_space
+    type: string
+    description: Result value with surrounding whitespace
+    mapping: ""
+  system: LIS
+  category: boundary
+  expected_mapped: false
+  notes: Whitespace-only difference; rules should normalize
+- field:
+    name: loinc_code
+    type: string
+    description: LOINC code for the test
+    mapping: Observation.code.coding[0].code
+  system: LIS
+  category: boundary
+  expected_mapped: true
+- field:
+    name: snomed_code
+    type: string
+    description: SNOMED CT code
+    mapping: Observation.code.coding[0].code
+  system: LIS
+  category: boundary
+  expected_mapped: true
+- field:
+    name: local_code
+    type: string
+    description: Laboratory-specific local code
+    mapping: Observation.code.coding[1].code
+  system: LIS
+  category: boundary
+  expected_mapped: true
+  notes: May need custom code system mapping
+- field:
+    name: result_flag_h
+    type: string
+    description: 'Result flag: H (high)'
+    mapping: Observation.interpretation[0].coding[0].code
+  system: LIS
+  category: boundary
+  expected_mapped: true
+- field:
+    name: study_uid
+    type: string
+    description: DICOM Study Instance UID
+    mapping: ImagingStudy.uid
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: series_uid
+    type: string
+    description: DICOM Series Instance UID
+    mapping: ImagingStudy.series.uid
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: sop_instance_uid
+    type: string
+    description: DICOM SOP Instance UID
+    mapping: ImagingStudy.series.instance.uid
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: modality
+    type: string
+    description: DICOM modality (CT/MR/US/etc)
+    mapping: ImagingStudy.series.modality.coding[0].code
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: body_part
+    type: string
+    description: Body part examined
+    mapping: ImagingStudy.series.bodySite.coding[0].code
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: study_date
+    type: datetime
+    description: Study date and time
+    mapping: ImagingStudy.started
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: radiologist_name
+    type: string
+    description: Reporting radiologist name
+    mapping: ImagingStudy.interpreter[0].display
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: study_description
+    type: string
+    description: Study description
+    mapping: ImagingStudy.description
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: institution_name
+    type: string
+    description: Institution/hospital name
+    mapping: ImagingStudy.performer[0].actor.display
+  system: PACS
+  category: normal
+  expected_mapped: true
+- field:
+    name: patient_id
+    type: string
+    description: Patient identifier
+    mapping: ImagingStudy.subject.reference
+  system: PACS
+  category: normal
+  expected_mapped: true

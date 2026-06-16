@@ -1,0 +1,66 @@
+# Git
+.git
+.gitignore
+
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.prof
+*.cover
+coverage.out
+
+# Go build output
+fhir-contract-generator
+cmd/generator/main.go
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.eggs/
+
+# Node
+node_modules/
+dist/
+build/
+.web/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Temp
+tmp/
+temp/
+*.tmp
+*.temp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment (keep .env.example)
+.env
+
+# Round/project metadata
+score.json
+progress.txt
+task.json
+ideas.md
+research.md
+spec.md
+plan.md
+discoveries.md
+memory/
